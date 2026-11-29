@@ -10,11 +10,17 @@ export function MetricCard({
   badge,
   tone,
   className,
+  labelClassName,
+  hintClassName,
 }: {
   label: ReactNode
   value: ReactNode
   hint?: ReactNode
   badge?: ReactNode
+  /** Opt-in text treatment for the label (default: the muted label used across the app). */
+  labelClassName?: string
+  /** Opt-in text treatment for the description (default: TYPE.helper). */
+  hintClassName?: string
   /** When set, value uses shared financial MetricValue styling. */
   tone?: MetricTone
   className?: string
@@ -22,7 +28,7 @@ export function MetricCard({
   return (
     <div className={cn(SURFACE.card, SPACE.cardPad, className)}>
       <div className="flex items-start justify-between gap-2">
-        <p className={TYPE.muted}>{label}</p>
+        <p className={labelClassName ?? TYPE.muted}>{label}</p>
         {badge}
       </div>
       {tone ? (
@@ -34,7 +40,7 @@ export function MetricCard({
       ) : (
         <p className={cn("mt-1", TYPE.metricValue)}>{value}</p>
       )}
-      {hint ? <p className={TYPE.helper}>{hint}</p> : null}
+      {hint ? <p className={hintClassName ?? TYPE.helper}>{hint}</p> : null}
     </div>
   )
 }

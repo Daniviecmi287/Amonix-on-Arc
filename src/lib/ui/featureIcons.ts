@@ -3,6 +3,7 @@ import {
   ArrowDownLeft,
   ArrowDownToLine,
   ArrowUpRight,
+  Bot,
   CreditCardReader,
   Droplets,
   Globe2,
@@ -40,6 +41,8 @@ export const FEATURE_ICONS = {
   tracking: Radar,
   crossChainDeposit: Globe2,
   defi: Layers,
+  /** AMONIX Agent in the main navigation. */
+  agent: Bot,
   /** Same shield used by Privacy in the main navigation. */
   privacy: ShieldCheck,
 } as const
