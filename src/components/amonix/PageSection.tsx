@@ -46,6 +46,7 @@ export function SoftSection({
   description,
   trailing,
   titleClassName,
+  stack = false,
 }: {
   children: ReactNode
   className?: string
@@ -53,6 +54,8 @@ export function SoftSection({
   description?: ReactNode
   trailing?: ReactNode
   titleClassName?: string
+  /** Lay the child cards out as one vertical group (SPACE.groupStack) — the default for nested flow screens. */
+  stack?: boolean
 }) {
   const hasHeader = title != null || description != null || trailing != null
   return (
@@ -70,7 +73,7 @@ export function SoftSection({
           {description ? <p className="mt-0.5 text-xs text-amonix-text-muted">{description}</p> : null}
         </div>
       ) : null}
-      {children}
+      {stack ? <div className={SPACE.groupStack}>{children}</div> : children}
     </section>
   )
 }

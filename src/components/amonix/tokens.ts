@@ -50,6 +50,8 @@ export const SPACE = {
   panelPad: "px-4 py-5 sm:px-6 sm:py-6",
   cardPad: "px-4 py-3",
   cardPadLg: "px-5 py-4",
+  /** Child cards inside one SoftSection group (same rhythm as the DeFi hub grid). */
+  groupStack: "flex min-w-0 flex-col gap-2.5",
 } as const
 
 export const SURFACE = {
