@@ -1,5 +1,5 @@
 # Development status
 
-Last documentation sync (UTC): 2026-12-08T17:25:25Z
+Last documentation sync (UTC): 2026-12-08T17:37:12Z
 
 AMONIX on Arc is in active development on Arc Testnet. This timestamp is updated when approved public documentation and Public Edition source are published. It does not include private source, private commit messages, or implementation details.
