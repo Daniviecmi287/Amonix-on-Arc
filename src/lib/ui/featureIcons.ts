@@ -161,9 +161,14 @@ export function iconForNotificationType(type: NotificationType): LucideIcon {
     case "money_pot_role_changed":
     case "money_pot_contribution":
     case "money_pot_withdrawal":
+    case "money_pot_send":
+    case "money_pot_shared_enabled":
     case "money_pot_closed":
     case "money_pot_reminder":
     case "money_pot_shortfall":
+    case "money_pot_external_deposit":
+    case "money_pot_archived_deposit":
+    case "money_pot_fee_charged":
       return FEATURE_ICONS.moneyPot
     default:
       return FEATURE_ICONS.send

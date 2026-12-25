@@ -41,9 +41,14 @@ export type NotificationType =
   | "money_pot_role_changed"
   | "money_pot_contribution"
   | "money_pot_withdrawal"
+  | "money_pot_send"
+  | "money_pot_shared_enabled"
   | "money_pot_closed"
   | "money_pot_reminder"
   | "money_pot_shortfall"
+  | "money_pot_external_deposit"
+  | "money_pot_archived_deposit"
+  | "money_pot_fee_charged"
 
 export type NotificationActor = {
   userId?: string
