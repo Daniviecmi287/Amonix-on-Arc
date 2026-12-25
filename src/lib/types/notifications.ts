@@ -30,6 +30,20 @@ export type NotificationType =
   | "liquidity_removed"
   | "cross_chain_deposit"
   | "bridge_completed"
+  | "money_pot_invite"
+  | "money_pot_invite_accepted"
+  | "money_pot_invite_declined"
+  | "money_pot_join_request"
+  | "money_pot_join_approved"
+  | "money_pot_join_declined"
+  | "money_pot_member_left"
+  | "money_pot_removed"
+  | "money_pot_role_changed"
+  | "money_pot_contribution"
+  | "money_pot_withdrawal"
+  | "money_pot_closed"
+  | "money_pot_reminder"
+  | "money_pot_shortfall"
 
 export type NotificationActor = {
   userId?: string
@@ -38,7 +52,7 @@ export type NotificationActor = {
   avatar?: string
 }
 
-export type NotificationRelatedEntityType = "transaction" | "payment_request" | "split_bill" | "privacy"
+export type NotificationRelatedEntityType = "transaction" | "payment_request" | "split_bill" | "privacy" | "money_pot"
 
 export type Notification = {
   id: string

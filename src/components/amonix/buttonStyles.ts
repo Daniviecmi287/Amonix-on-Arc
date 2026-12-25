@@ -24,6 +24,8 @@ function cnBase(...parts: string[]) {
 export const BUTTON_SIZE = {
   sm: "h-9 px-3.5 text-xs",
   md: "h-12 px-5",
+  /** In-card actions (Money Pot balance card, section actions): 44px touch target on mobile, 40px on desktop. */
+  compact: "h-11 px-4 text-sm sm:h-10",
   /** Canonical DeFi action scale — Liquidity “Review add liquidity” (h-12 / px-5 / text-sm). */
   action: "h-12 px-5 text-sm",
   lg: "h-12 px-6 sm:min-w-40",

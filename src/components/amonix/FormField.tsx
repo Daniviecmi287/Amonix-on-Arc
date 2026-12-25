@@ -14,6 +14,7 @@ export function FormField({
   error,
   children,
   className,
+  labelAddon,
 }: {
   id?: string
   label: ReactNode
@@ -21,13 +22,24 @@ export function FormField({
   error?: string | null
   children: ReactNode
   className?: string
+  /** Rendered right after the label, outside the <label> element (e.g. an InfoTip button). */
+  labelAddon?: ReactNode
 }) {
   return (
     <div className={cn(SPACE.fieldGap, className)}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className={TYPE.label}>
-          {label}
-        </label>
+        {labelAddon ? (
+          <span className="relative flex min-w-0 items-center gap-1">
+            <label htmlFor={id} className={TYPE.label}>
+              {label}
+            </label>
+            {labelAddon}
+          </span>
+        ) : (
+          <label htmlFor={id} className={TYPE.label}>
+            {label}
+          </label>
+        )}
         {helper ? <span className={cn(TYPE.helper, "shrink-0 text-right")}>{helper}</span> : null}
       </div>
       {children}
@@ -94,6 +106,7 @@ export function AmountField({
   error,
   disabled,
   className,
+  labelAddon,
 }: {
   id: string
   label: ReactNode
@@ -101,6 +114,7 @@ export function AmountField({
   onChange: (value: string) => void
   onBlur?: () => void
   symbol: string
+  labelAddon?: ReactNode
   helper?: ReactNode
   maxLabel?: string
   onMax?: () => void
@@ -110,7 +124,7 @@ export function AmountField({
   className?: string
 }) {
   return (
-    <FormField id={id} label={label} helper={helper} error={error} className={className}>
+    <FormField id={id} label={label} helper={helper} error={error} className={className} labelAddon={labelAddon}>
       <div className={cn(AMOUNT_SHELL, error && "border-amonix-error", disabled && "opacity-50")}>
         <Input
           id={id}

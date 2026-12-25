@@ -69,6 +69,8 @@ export const ACTION_TILE = {
   iconWrap: "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amonix-primary-light text-amonix-primary sm:h-10 sm:w-10",
   icon: "h-4 w-4 sm:h-5 sm:w-5",
   label: "max-w-full text-[13px] font-medium leading-tight text-amonix-text",
+  /** Opt-in for two long labels only. One line; below 400px the letter spacing tightens slightly (same font size). */
+  labelSingleLine: "whitespace-nowrap max-[400px]:tracking-[-0.02em]",
 } as const
 
 export const FOCUS =

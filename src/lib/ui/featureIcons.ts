@@ -2,6 +2,8 @@ import type { LucideIcon } from "lucide-react"
 import {
   ArrowDownLeft,
   ArrowDownToLine,
+  ArrowUpDown,
+  createLucideIcon,
   ArrowUpRight,
   Bot,
   CreditCardReader,
@@ -21,6 +23,16 @@ import {
 import type { AppTransactionType } from "@/lib/types/transactions"
 import type { NotificationType } from "@/lib/types/notifications"
 
+/**
+ * Money Pot: an outlined jar (lid, neck, rounded body) holding one coin. Custom because Lucide has no jar, and a wallet or
+ * piggy bank would collide with the Main Wallet and Earn icons. Same 24px grid and 2px stroke as Lucide.
+ */
+export const MoneyPotJar = createLucideIcon("MoneyPotJar", [
+  ["path", { d: "M8.5 2h7a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z", key: "mp-lid" }],
+  ["path", { d: "M8.5 5.5v1.2C6.4 7.6 5 9.4 5 11.6V19a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7.4c0-2.2-1.4-4-3.5-4.9V5.5", key: "mp-body" }],
+  ["circle", { cx: "12", cy: "15.5", r: "3", key: "mp-coin" }],
+  ["path", { d: "M12 14.3v2.4", key: "mp-coin-mark" }],
+])
 /**
  * Canonical feature icons for Home, DeFi, Activity, About, and related surfaces.
  * Import from here — do not invent per-page icon maps for these features.
@@ -45,6 +57,9 @@ export const FEATURE_ICONS = {
   agent: Bot,
   /** Same shield used by Privacy in the main navigation. */
   privacy: ShieldCheck,
+  /** Home Quick Action that opens the Send / Receive chooser: two vertical, opposing arrows (distinct from Swap). */
+  sendReceive: ArrowUpDown,
+  moneyPot: MoneyPotJar,
 } as const
 
 export type FeatureIconKey = keyof typeof FEATURE_ICONS
@@ -135,6 +150,21 @@ export function iconForNotificationType(type: NotificationType): LucideIcon {
     case "private_transfer_received":
     case "unshield_completed":
       return ShieldCheck
+    case "money_pot_invite":
+    case "money_pot_invite_accepted":
+    case "money_pot_invite_declined":
+    case "money_pot_join_request":
+    case "money_pot_join_approved":
+    case "money_pot_join_declined":
+    case "money_pot_member_left":
+    case "money_pot_removed":
+    case "money_pot_role_changed":
+    case "money_pot_contribution":
+    case "money_pot_withdrawal":
+    case "money_pot_closed":
+    case "money_pot_reminder":
+    case "money_pot_shortfall":
+      return FEATURE_ICONS.moneyPot
     default:
       return FEATURE_ICONS.send
   }
