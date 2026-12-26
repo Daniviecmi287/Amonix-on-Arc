@@ -51,6 +51,19 @@ export const BUTTON_VARIANT = {
     "hover:border-amonix-primary/25 hover:bg-amonix-primary-very-light",
     "disabled:border-amonix-border disabled:bg-transparent disabled:text-amonix-text-muted disabled:opacity-50"
   ),
+  /** Light outlined action (e.g. "New pot"): soft blush fill, thin burgundy-tinted border, burgundy label. Below primary, above text. */
+  soft: cnBase(
+    base,
+    "border border-[#EBCBD5] bg-[#FFF8FA] text-amonix-primary",
+    "hover:border-amonix-primary/35 hover:bg-amonix-primary-very-light active:bg-amonix-primary-light",
+    "disabled:border-amonix-border disabled:bg-amonix-background disabled:text-amonix-text-muted disabled:opacity-60"
+  ),
+  /** Quiet in-card text action (e.g. "New pot"): burgundy label, no fill or border, blush hover / pressed. */
+  text: cnBase(
+    base,
+    "bg-transparent text-amonix-primary hover:bg-amonix-primary-very-light active:bg-amonix-primary-light",
+    "disabled:text-amonix-text-muted disabled:opacity-60"
+  ),
   /** Destructive-secondary: soft red exit actions (e.g. Close loan) — below primary dominance. */
   danger: cnBase(
     base,
