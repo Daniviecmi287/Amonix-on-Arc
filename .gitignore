@@ -3,3 +3,8 @@ node_modules
 .next-prod
 *.log
 .DS_Store
+
+# Environment files are never committed
+.env
+.env.*
+!.env.example

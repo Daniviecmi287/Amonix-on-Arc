@@ -10,14 +10,22 @@ import sys
 from pathlib import Path
 
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".woff", ".woff2", ".ico"}
-ALLOWED_DEST_EXTRA = {"DEVELOPMENT_STATUS.md"}
+ALLOWED_DEST_EXTRA = {"DEVELOPMENT_STATUS.md", "PUBLISH_STATE.json"}
 PROHIBITED_DEST_PREFIXES = (
     "src/lib/server/",
     "src/lib/client/circleWebSdk",
     "src/lib/client/passkeyStep",
     "src/lib/client/otp",
     "src/app/api/",
+    ".kiro/",
+    ".cursorrules",
+    "graphify-out/",
+    "src/graphify-out/",
+    "contracts/",
+    "src/lib/agent/execution/scheduler",
+    "src/lib/agent/execution/smoke",
 )
+PROHIBITED_NAMES = re.compile(r"(^|/)\.env(\..*)?$|(^|/)AMONIX_[A-Z_]+\.md$|\s\d\.[a-z]+$")
 DEMO_API_PREFIX = "src/app/api/demo/"
 
 # Built from fragments so this scanner does not match itself.
@@ -45,6 +53,19 @@ CREDENTIAL = re.compile(
     r""")"""
 )
 
+# Private runtime access in shipped source (applies to src/ only; config files may read env).
+SOURCE_ONLY = re.compile(
+    "|".join(
+        [
+            r"process\.env",
+            r"@circle-fin/",
+            "entity" + r"Secret|ENTITY" + r"_SECRET",
+            r"server-only",
+            r"[\"']use server[\"']",
+            r"(?i:private|secret|signing)[A-Za-z_]*\s*[:=]\s*[\"']0x[0-9a-fA-F]{64}[\"']",
+        ]
+    )
+)
 ENV_ASSIGNMENT = re.compile(
     r"""(?:DATABASE_URL|ARC_STUDIO_TOKEN|SHOWCASE_SYNC_TOKEN|NEON_DATABASE_URL)\s*=\s*["']?[^"'\s]+"""
 )
@@ -74,10 +95,14 @@ def dest_prohibited(dest: str) -> bool:
     posix = dest.replace("\\", "/")
     if posix.startswith(DEMO_API_PREFIX):
         return False
+    if PROHIBITED_NAMES.search(posix):
+        return True
     return posix.startswith(PROHIBITED_DEST_PREFIXES) or posix in {".env", ".env.local", ".env.production"}
 
 
 def scan_text(rel: str, text: str) -> None:
+    if rel.startswith("src/") and SOURCE_ONLY.search(text):
+        refuse(f"{rel}: private runtime access in published source")
     if SENSITIVE_IMPORT.search(text):
         refuse(f"{rel}: prohibited server/auth/signing import or symbol")
     if CREDENTIAL.search(text):
