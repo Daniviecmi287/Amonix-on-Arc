@@ -182,3 +182,23 @@ flowchart LR
 Sync from the private repository uses `PUBLISH_MANIFEST` only. Files that are not listed are not copied.
 
 For product capability detail, see [FEATURES.md](FEATURES.md). For what is not shipped yet, see [ROADMAP.md](ROADMAP.md).
+
+## System overview and technology stack
+
+```mermaid
+flowchart TB
+  subgraph Public[This repository]
+    P[Published pure logic]
+    D[Simulated demo]
+  end
+  subgraph Private[Private production]
+    W[Next.js app + API routes]
+    DB[(PostgreSQL)]
+    K[Circle wallets + Passkey]
+  end
+  W --> P
+  W --> DB
+  W --> K --> A[Arc Testnet]
+```
+
+Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, viem, zod; Circle User-Controlled Wallets; Arc Testnet; PostgreSQL (private). Published module entry points: [docs/AGENT.md](AGENT.md), [docs/MONEY_POT.md](MONEY_POT.md), [docs/INTEGRATIONS.md](INTEGRATIONS.md). Local setup: [docs/DEVELOPMENT.md](DEVELOPMENT.md).

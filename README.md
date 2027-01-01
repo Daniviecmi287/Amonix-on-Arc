@@ -83,47 +83,44 @@ Statuses below are for the privately maintained AMONIX product on Arc Testnet. T
 
 ---
 
-## Public source structure
+## Technical review
 
-| Path | What it is |
-| --- | --- |
-| `README.md`, `docs/`, `CHANGELOG.md` | Product documentation |
-| `PUBLISH_MANIFEST` | Explicit allowlist used to sync this repository |
-| `src/components/amonix/` | Production UI primitives (buttons, forms, cards, metrics) |
-| `src/components/shared/` | Safe shared presentation (empty states, receive panel, logo) |
-| `src/components/ui/` | Base controls used by those primitives |
-| `src/components/demo/` | Demo-only adapters (headers, token marks, receipts) |
-| `src/app/demo/` | Simulated Home, Assets, Send, Receive, Swap, Requests, Splits, DeFi, Activity |
-| `src/app/api/demo/` | Fixture JSON APIs labeled `simulated: true` |
-| `src/lib/demo/` | Mock balances and activity |
+This repository contains real AMONIX production business logic, published file by file, plus a simulated demo. Live app: [app.amonixwallet.com](https://app.amonixwallet.com/) (Arc Testnet).
 
-**Reused from the private app:** AMONIX UI kit, form chrome, feature icons, decimal helpers, and selected presentation components.
+| Category | Where | What it means |
+| --- | --- | --- |
+| **Real reusable production source** | `src/lib/agent/`, `src/lib/moneyPots/`, `src/lib/pay/`, `src/lib/swap/`, `src/lib/liquidity/`, `src/lib/borrow/`, `src/lib/tracking/`, `src/lib/arc/`, `src/lib/circle/`, `src/lib/validation/`, `src/components/` | Copied unchanged from the private app on every sync. Pure logic with no credentials, database or signing. |
+| **Simulated demo** | `src/app/demo/`, `src/app/api/demo/`, `src/lib/demo/`, `src/components/demo/` | Fixture data. Responses are labelled `simulated: true`. |
+| **Experimental** | Community Uniswap V2-style pools | Testnet only. See [docs/FEATURES.md](docs/FEATURES.md). Money Pot V2 (contract vault) is unreleased private development and no V2 source is published. |
+| **Private production services** | Authentication, Passkey and OTP, Circle wallet and signing, database, API routes, schedulers, live execution wiring | Not published. |
+| **Planned** | [docs/ROADMAP.md](docs/ROADMAP.md) | Not implemented. |
 
-**Demo-only:** pages, demo APIs, fixtures, and adapters that replace auth, i18n, and wallet stores.
+Start here: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AGENT.md](docs/AGENT.md), [docs/MONEY_POT.md](docs/MONEY_POT.md), [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md), [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-When an allowlisted private file such as `src/components/amonix/Button.tsx` changes on private `main`, the sync copies **that file only**. Newly added private files are **not** published unless they are added to `PUBLISH_MANIFEST`.
-
-### How to run the public demo
-
-Run these commands from **this repository’s root** (the folder that contains this README). The Public Edition has its own `package.json` and lockfile. Do not install or build it through a parent private app, and do not reuse that app’s `node_modules`.
+### Run and test (no credentials)
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev        # simulated demo at http://127.0.0.1:3010
+npm run typecheck
+npm test           # deterministic tests of the published logic
+npm run build
 ```
 
-Open [http://127.0.0.1:3010](http://127.0.0.1:3010), then **Launch simulated demo**.
+Tests live in `tests/` and use synthetic fixtures only: Money Pot roles, USDC decimal handling, split-bill shares, slippage ceilings and take-profit/stop-loss triggers. No network, wallet, database or Circle access is used.
 
-`npm run build` produces a production build of the demo only. No Circle credentials, database URL, or wallet device is required. Simulated send posts to `/api/demo/simulate` and returns `{ "simulated": true, "onchain": false }`.
+### How this repository is synchronized
+
+`PUBLISH_MANIFEST` lists every published file individually. A GitHub Actions workflow in the private repository copies approved files after changes reach its `main` branch, validates them (no secrets, no server or signing imports), and creates conventional commits grouped by module. Files removed from the manifest are removed here. `PUBLISH_STATE.json` records content hashes so manual edits to managed files are detected. Files not in the manifest are never published.
 
 ### Demo vs production
 
 | Public Edition | Private production |
 | --- | --- |
 | Mock balances and receipts | Circle User-Controlled Wallet on Arc Testnet |
-| “Simulate send” never hits a chain | User-authorized onchain settlement |
+| "Simulate send" never hits a chain | User-authorized onchain settlement |
 | No login | Email, X, passkey, App Lock |
-| This GitHub repository | Privately maintained source |
+| Selected pure logic, unchanged | Full private application |
 
 ---
 

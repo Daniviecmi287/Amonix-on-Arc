@@ -83,3 +83,7 @@ Expand tokens, NFT metadata, and tracking networks as public data sources and Ar
 ## How to read dates
 
 No calendar commitments are published here. When a planned row moves to shipped, update [FEATURES.md](FEATURES.md) and [CHANGELOG.md](../CHANGELOG.md) from the **running product**, not from this list alone.
+
+## Public Edition engineering (planned)
+- A deterministic Agent decision walkthrough on synthetic market data.
+- Further pure-logic extraction (portfolio calculations, Agent execution helpers) after review.

@@ -144,3 +144,15 @@ This repository includes a **simulated** Next.js app (`/demo/*`) that reuses the
 Every demo API response sets `simulated: true`. Stake is shown as unavailable. Privacy transactions are not offered. None of these screens execute onchain.
 
 For planned work, see [ROADMAP.md](ROADMAP.md).
+
+## Maturity and source availability
+
+| Feature | Maturity | Source here |
+| --- | --- | --- |
+| Send, Receive, AMONIX Pay, Payment Request, Split Bill, Payees | Arc Testnet | Validation and models (`src/lib/pay`, `src/lib/validation/payments.ts`) |
+| Money Pot (personal and shared) | Gated by private flags | `src/lib/moneyPots/` |
+| Money Pot V2 (contract vault) | Unreleased, private development | Not published |
+| AMONIX Agent | Arc Testnet | Engine, policy, limits, TP/SL (`src/lib/agent/`) |
+| Swap, Liquidity, Borrow | Testnet; community pools experimental | `src/lib/swap`, `liquidity`, `borrow` |
+| Wallet Tracking | Read-only | `src/lib/tracking/` |
+| Authentication, wallet signing, live execution | Production services | Private |

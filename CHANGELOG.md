@@ -7,6 +7,19 @@ The production implementation is privately maintained. This file records product
 Format: newest first. Version in the app About screen: **0.1.0**.
 
 ---
+## 2026-12 — Public Edition expanded to real logic and tests
+- Published individually reviewed production logic for Agent strategy evaluation, Money Pot roles and amounts, payments validation, swap slippage, liquidity, borrowing, tracking and Arc/Circle definitions.
+- Added `npm test`, `npm run typecheck` and deterministic tests using synthetic fixtures.
+- Sync now removes retired files, detects manual edits, groups commits by module and skips empty updates.
+
+## 2026-12-23 to 2026-12-27 — Money Pot and Agent monitoring
+- 2026-12-25 to 2026-12-27: Money Pot shared-fund engine, one wallet per pot, archive and recurring-reminder behavior (disabled in Production at that date).
+- 2026-12-23 to 2026-12-24: Agent position monitoring and webhook-based sync.
+
+## 2026-11-28 to 2026-12-08 — Agent and portfolio
+- Agent Live routing with atomic writes, Arc Testnet pool history, persisted strategies, Observe-mode Discovery matches.
+- Canonical portfolio live pricing (2026-12-04).
+
 
 ## 2026-11-01 — Public Edition source and demo
 
